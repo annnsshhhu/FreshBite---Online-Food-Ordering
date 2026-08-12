@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshBite — Good Food. Great Mood.</title>
+  <meta name="description" content="Order from FreshBite: 500+ restaurants, fast delivery and the food you're actually craving." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="hero__eyebrow">🔥 500+ restaurants near you</span>
+          <h1>Good Food. <br /><em>Great Mood.</em></h1>
+          <p class="hero__sub">From late-night biryani to Sunday brunch pizza — order from FreshBite and get it delivered warm, fast and fuss-free.</p>
+
+          <form id="hero-search-form" style="margin-bottom:24px;">
+            <div class="filter-bar__search" style="max-width:420px;">
+              <label for="hero-search-input" class="visually-hidden" style="position:absolute;left:-9999px;">Search restaurants or cuisines</label>
+              <input type="text" id="hero-search-input" class="form-control" placeholder="Search restaurants, cuisines, dishes..." />
+            </div>
+          </form>
+
+          <div class="hero__cta">
+            <a href="restaurants.html" class="btn btn--primary">Order Now</a>
+            <a href="restaurants.html" class="btn btn--outline">Explore Restaurants</a>
+          </div>
+
+          <div class="hero__stats">
+            <div><strong>500+</strong><span>Restaurants</span></div>
+            <div><strong>1M+</strong><span>Orders Delivered</span></div>
+            <div><strong>4.6★</strong><span>Average Rating</span></div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="A warm spread of freshly delivered food" data-fallback="🍽️" />
+          <div class="hero__badge-float">🚴 Avg. 28 min delivery</div>
+          <div class="hero__scallop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Browse</span>
+            <h2>What are you craving?</h2>
+          </div>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured restaurants -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Handpicked</span>
+            <h2>Featured Restaurants</h2>
+          </div>
+          <a href="restaurants.html" class="see-all-link">See all restaurants →</a>
+        </div>
+        <div class="restaurant-grid" id="featured-restaurants"></div>
+      </div>
+    </section>
+
+    <!-- Popular dishes -->
+    <section class="section" style="background:var(--color-white);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Crowd favourites</span>
+            <h2>Popular Dishes</h2>
+          </div>
+        </div>
+        <div class="food-grid" id="popular-dishes"></div>
+      </div>
+    </section>
+
+    <!-- Special offers -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Deals</span>
+            <h2>Special Offers</h2>
+          </div>
+        </div>
+        <div class="offer-grid">
+          <div class="offer-card">
+            <h3>20% OFF your first order</h3>
+            <p>New to FreshBite? Use code FRESH20 at checkout.</p>
+            <a href="restaurants.html" class="btn btn--light btn--sm">Order Now</a>
+          </div>
+          <div class="offer-card">
+            <h3>Free delivery over $25</h3>
+            <p>Bundle up your order and skip the delivery fee automatically.</p>
+            <a href="restaurants.html" class="btn btn--light btn--sm">Browse Menu</a>
+          </div>
+          <div class="offer-card">
+            <h3>10% OFF with SAVE10</h3>
+            <p>Apply the code in your cart on any order over $15.</p>
+            <a href="restaurants.html" class="btn btn--light btn--sm">Start Order</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

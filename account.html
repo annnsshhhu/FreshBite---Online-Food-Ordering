@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — FreshBite</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <h1 id="account-greeting">My Account</h1>
+        <p>Manage your profile, orders, addresses and wishlist.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container account-layout">
+        <aside class="account-sidebar">
+          <div class="account-avatar-lg" id="account-avatar">U</div>
+          <div class="tabs-nav" style="flex-direction:column; border:none; gap:4px;">
+            <button class="tab tab--active" data-tab-target="profile" style="text-align:left; border-bottom:none;">👤 Profile</button>
+            <button class="tab" data-tab-target="orders" style="text-align:left; border-bottom:none;">📦 Order History</button>
+            <button class="tab" data-tab-target="addresses" style="text-align:left; border-bottom:none;">📍 Saved Addresses</button>
+            <button class="tab" data-tab-target="wishlist" style="text-align:left; border-bottom:none;">♡ Wishlist</button>
+          </div>
+          <button class="btn btn--outline btn--block btn--sm" id="logout-btn" style="margin-top:20px;">Log Out</button>
+        </aside>
+
+        <div>
+          <!-- Profile -->
+          <div data-tab-panel="profile" class="profile-card">
+            <h3>Profile Information</h3>
+            <form id="profile-form">
+              <div class="form-group">
+                <label for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profile-email">Email</label>
+                <input type="email" id="profile-email" class="form-control" disabled />
+                <p class="form-hint">Email can't be changed for this demo account.</p>
+              </div>
+              <div class="form-group">
+                <label for="profile-phone">Phone</label>
+                <input type="tel" id="profile-phone" class="form-control" required />
+              </div>
+              <button type="submit" class="btn btn--primary">Save Changes</button>
+            </form>
+          </div>
+
+          <!-- Orders -->
+          <div data-tab-panel="orders" hidden>
+            <div id="order-history-list"></div>
+            <div class="empty-state" id="order-history-empty" hidden>
+              <div class="empty-state__icon">📦</div>
+              <h3>No orders yet</h3>
+              <p>When you place an order, it'll show up here.</p>
+              <a href="restaurants.html" class="btn btn--primary">Browse Restaurants</a>
+            </div>
+          </div>
+
+          <!-- Addresses -->
+          <div data-tab-panel="addresses" hidden>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+              <button class="btn btn--primary btn--sm" id="add-address-btn">+ Add Address</button>
+            </div>
+            <div id="address-book-list"></div>
+            <div class="empty-state" id="address-book-empty" hidden>
+              <div class="empty-state__icon">📍</div>
+              <h3>No saved addresses</h3>
+              <p>Add an address to speed up checkout next time.</p>
+            </div>
+          </div>
+
+          <!-- Wishlist -->
+          <div data-tab-panel="wishlist" hidden>
+            <div class="food-grid" id="wishlist-list"></div>
+            <div class="empty-state" id="wishlist-empty" hidden>
+              <div class="empty-state__icon">♡</div>
+              <h3>Your wishlist is empty</h3>
+              <p>Tap the heart on any dish to save it for later.</p>
+              <a href="restaurants.html" class="btn btn--primary">Browse Restaurants</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Address modal -->
+  <div class="modal-overlay" id="address-modal" hidden>
+    <div class="modal">
+      <div class="modal__header">
+        <h3 style="margin:0;">Address</h3>
+        <button class="modal__close" id="address-modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="address-modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-fullName">Full Name</label>
+            <input type="text" id="m-fullName" name="fullName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="m-phone">Phone</label>
+            <input type="tel" id="m-phone" name="phone" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-house">House / Flat No.</label>
+            <input type="text" id="m-house" name="house" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="m-street">Street</label>
+            <input type="text" id="m-street" name="street" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-city">City</label>
+            <input type="text" id="m-city" name="city" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="m-state">State</label>
+            <input type="text" id="m-state" name="state" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-pincode">Pincode</label>
+            <input type="text" id="m-pincode" name="pincode" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="m-instructions">Instructions (optional)</label>
+            <input type="text" id="m-instructions" name="instructions" class="form-control" />
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:8px;">
+          <button type="button" class="btn btn--outline btn--sm" id="address-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

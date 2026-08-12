@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — FreshBite</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <h1>Get in Touch</h1>
+        <p>Questions, feedback, or a restaurant partnership idea — we'd love to hear it.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div>
+          <div class="panel-card">
+            <h3>Send us a message</h3>
+
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="contact-name">Full Name</label>
+                <input type="text" id="contact-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">Phone (optional)</label>
+                <input type="tel" id="contact-phone" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" class="form-control" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+            </form>
+
+            <div class="empty-state" id="contact-success" hidden style="margin-top:20px; padding:32px;">
+              <div class="empty-state__icon">✅</div>
+              <h3>Message sent!</h3>
+              <p>Thanks for reaching out — our support team replies within one business day.</p>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top:32px;">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-item">
+              <button class="faq-question">How long does delivery usually take? <span>+</span></button>
+              <div class="faq-answer"><p>Most orders arrive in 20–35 minutes, depending on the restaurant and your distance from it. You'll always see an estimate before you order.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Can I change my order after placing it? <span>+</span></button>
+              <div class="faq-answer"><p>Once an order is placed it starts being prepared right away, so changes aren't possible — but you can always reach out to support if something's wrong.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">What payment methods do you accept? <span>+</span></button>
+              <div class="faq-answer"><p>Cash on delivery, UPI and major credit/debit cards, selectable right at checkout.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">How do I become a delivery or restaurant partner? <span>+</span></button>
+              <div class="faq-answer"><p>Send us a message with "Partnership" as the subject and our partnerships team will follow up within two business days.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <h3>Customer Support</h3>
+          <div class="contact-info-item"><span class="icon">📍</span><span>221 Market Street, San Francisco, CA 94103</span></div>
+          <div class="contact-info-item"><span class="icon">📞</span><a href="tel:+11234567890">+1 (123) 456-7890</a></div>
+          <div class="contact-info-item"><span class="icon">✉️</span><a href="mailto:support@freshbite.com">support@freshbite.com</a></div>
+          <div class="contact-info-item"><span class="icon">🕐</span><span>Support available 7am – midnight, every day</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — FreshBite</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <h1>Checkout</h1>
+        <p>Confirm your delivery details and place your order.</p>
+      </div>
+    </div>
+
+    <section class="section" id="checkout-form-section">
+      <div class="container cart-layout">
+        <form id="checkout-form">
+          <div class="panel-card" style="margin-bottom:24px;">
+            <h3>Delivery Address</h3>
+            <div id="saved-addresses"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="addr-fullName">Full Name</label>
+                <input type="text" id="addr-fullName" name="fullName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="addr-phone">Phone Number</label>
+                <input type="tel" id="addr-phone" name="phone" class="form-control" placeholder="10-digit number" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="addr-house">House / Flat No.</label>
+                <input type="text" id="addr-house" name="house" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="addr-street">Street</label>
+                <input type="text" id="addr-street" name="street" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="addr-city">City</label>
+                <input type="text" id="addr-city" name="city" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="addr-state">State</label>
+                <input type="text" id="addr-state" name="state" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="addr-pincode">Pincode</label>
+                <input type="text" id="addr-pincode" name="pincode" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="addr-instructions">Delivery Instructions (optional)</label>
+                <input type="text" id="addr-instructions" name="instructions" class="form-control" placeholder="e.g. Leave at the door" />
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="save-address-checkbox" />
+              Save this address for next time
+            </label>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:24px;">
+            <h3>Payment Method</h3>
+            <div class="radio-card-group">
+              <label class="radio-card">
+                <input type="radio" name="payment-method" value="cod" checked />
+                <span>💵 Cash on Delivery</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment-method" value="upi" />
+                <span>📱 UPI</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment-method" value="card" />
+                <span>💳 Credit / Debit Card</span>
+              </label>
+            </div>
+
+            <div id="upi-fields" class="form-group" style="margin-top:16px;" hidden>
+              <label for="upi-id">UPI ID</label>
+              <input type="text" id="upi-id" class="form-control" placeholder="yourname@bank" />
+            </div>
+
+            <div id="card-fields" style="margin-top:16px;" hidden>
+              <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry (MM/YY)</label>
+                  <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY" maxlength="5" />
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV</label>
+                  <input type="text" id="card-cvv" class="form-control" placeholder="123" maxlength="3" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Delivery Time</h3>
+            <div class="radio-card-group">
+              <label class="radio-card">
+                <input type="radio" name="delivery-time" value="asap" checked />
+                <span>⚡ As soon as possible</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="delivery-time" value="schedule" />
+                <span>🗓 Schedule for later</span>
+              </label>
+            </div>
+            <div id="schedule-time-field" class="form-group" style="margin-top:16px;" hidden>
+              <label for="schedule-time">Choose a time</label>
+              <input type="datetime-local" id="schedule-time" class="form-control" />
+            </div>
+          </div>
+        </form>
+
+        <aside class="summary-card">
+          <h3>Order Summary</h3>
+          <div id="checkout-summary-items"></div>
+          <div class="summary-line" style="border-top:1.5px dashed var(--color-border); padding-top:12px; margin-top:12px;">
+            <span>Subtotal</span><span id="checkout-subtotal"></span>
+          </div>
+          <div class="summary-line"><span>Delivery Fee</span><span id="checkout-delivery"></span></div>
+          <div class="summary-line"><span>Tax</span><span id="checkout-tax"></span></div>
+          <div class="summary-line"><span>Discount</span><span id="checkout-discount"></span></div>
+          <div class="summary-line total"><span>Total</span><span id="checkout-total"></span></div>
+          <button type="submit" form="checkout-form" class="btn btn--primary btn--block" style="margin-top:16px;">Place Order</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="order-confirmation" hidden>
+      <div class="container">
+        <div class="confirmation-card">
+          <div class="confirmation-icon">✓</div>
+          <h2>Order placed successfully!</h2>
+          <p class="muted">Your food is being prepared with care. We'll have it at your door soon.</p>
+          <div class="confirmation-stats">
+            <div><strong id="confirmation-order-id"></strong><span>Order ID</span></div>
+            <div><strong id="confirmation-eta"></strong><span>Estimated Delivery</span></div>
+            <div><strong id="confirmation-total"></strong><span>Total Paid</span></div>
+          </div>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="account.html?tab=orders" class="btn btn--primary">Track Order</a>
+            <a href="restaurants.html" class="btn btn--outline">Order More Food</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
